@@ -30,7 +30,20 @@ export default function LoginPage() {
             setMessage({ type: 'error', text: 'Email atau password salah. Silakan coba lagi.' })
         } else {
             setMessage({ type: 'success', text: 'Login berhasil! Mengalihkan...' })
-            window.location.href = '/'
+            
+            // Ambil data role secara real-time dari tabel profiles untuk pengalihan awal
+            const { data: profile } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', authData.user?.id)
+            .single()
+
+            // Alihkan halaman berdasarkan role-nya
+            if (profile?.role === 'admin') {
+                window.location.href = '/admin'
+            } else {
+                window.location.href = '/user'
+            }
         }
     } catch (err) {
         setMessage({ type: 'error', text: 'Terjadi kesalahan sistem internal.' })
