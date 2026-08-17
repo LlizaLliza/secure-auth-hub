@@ -16,7 +16,6 @@ export default function RegisterPage() {
     })
 
     const onSubmit = async (data: any) => {
-        setLoading(false)
         setLoading(true)
         setMessage(null)
 
