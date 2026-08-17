@@ -5,8 +5,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { loginSchema } from '@/lib/validations/auth'
 import { createClient } from '@/lib/supabase/client'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 
 export default function LoginPage() {
+	const router = useRouter()
 	const [loading, setLoading] = useState(false)
 	const [message, setMessage] = useState<{
 		type: 'success' | 'error'
@@ -56,9 +58,11 @@ export default function LoginPage() {
 				const userRole = profile?.role || 'user'
 
 				if (userRole === 'admin') {
-					window.location.href = '/admin'
+					router.push('/admin')
+					router.refresh()
 				} else {
-					window.location.href = '/user'
+					router.push('/user')
+					router.refresh()
 				}
 			}
 		} catch (err) {
