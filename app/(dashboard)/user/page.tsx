@@ -1,13 +1,40 @@
 'use client'
 
 import { createClient } from '@/lib/supabase/client'
+import { useEffect, useState } from 'react'
 
 export default function UserDashboard() {
+    const [loading, setLoading] = useState(true)
     const supabase = createClient()
+
+    useEffect(() => {
+        const checkAuth = async () => {
+            const {
+                data: { user },
+            } = await supabase.auth.getUser()
+
+            if (!user) {
+                window.location.href = '/login'
+                return
+            }
+
+            setLoading(false)
+        }
+
+        checkAuth()
+    }, [])
 
     const handleLogout = async () => {
         await supabase.auth.signOut()
         window.location.href = '/login'
+    }
+
+    if (loading) {
+        return (
+            <div className="flex min-h-screen items-center justify-center bg-gray-100 text-gray-600">
+                Memverifikasi akses...
+            </div>
+        )
     }
 
     return (
