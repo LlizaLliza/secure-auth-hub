@@ -102,17 +102,15 @@ export function rateLimit(
 // karena paling rentan terhadap brute-force attack.
 // --------------------------------------------------------------------------
 export const RATE_LIMIT_CONFIG = {
-    // Login: 5 percobaan per 15 menit per IP
-    // Limit ketat karena ini target utama brute-force
-    login: { limit: 5, windowMs: 15 * 60 * 1000 },
+    // Login: 30 request per 1 menit per IP
+    // Mencegah DoS / spam automated bot tanpa memblokir navigasi wajar & Next.js prefetch
+    login: { limit: 30, windowMs: 60 * 1000 },
 
-    // Register: 3 percobaan per 15 menit per IP
-    // Limit ketat untuk mencegah spam pembuatan akun
-    register: { limit: 3, windowMs: 15 * 60 * 1000 },
+    // Register: 20 request per 1 menit per IP
+    register: { limit: 20, windowMs: 60 * 1000 },
 
-    // Forgot password: 3 percobaan per 15 menit per IP
-    // Limit ketat untuk mencegah email spam/abuse
-    'forgot-password': { limit: 3, windowMs: 15 * 60 * 1000 },
+    // Forgot password: 20 request per 1 menit per IP
+    'forgot-password': { limit: 20, windowMs: 60 * 1000 },
 } as const
 
 export type RateLimitedRoute = keyof typeof RATE_LIMIT_CONFIG

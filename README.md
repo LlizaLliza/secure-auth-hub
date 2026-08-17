@@ -162,9 +162,9 @@ Rate limiter in-memory yang terintegrasi di Next.js middleware, diterapkan pada 
 
 | Endpoint | Limit | Window | Tujuan |
 |----------|-------|--------|--------|
-| `/login` | 5 request | 15 menit | Mencegah brute-force password |
-| `/register` | 3 request | 15 menit | Mencegah spam pembuatan akun |
-| `/forgot-password` | 3 request | 15 menit | Mencegah email abuse |
+| `/login` | 30 request | 1 menit | Mencegah brute-force password & bot abuse |
+| `/register` | 20 request | 1 menit | Mencegah spam pembuatan akun |
+| `/forgot-password` | 20 request | 1 menit | Mencegah email abuse |
 
 Jika limit terlampaui, middleware mengembalikan response **HTTP 429 (Too Many Requests)** dengan header `Retry-After` yang menginformasikan kapan user bisa mencoba lagi.
 
