@@ -65,9 +65,7 @@ export default function LoginPage() {
 					router.refresh()
 				}
 			}
-		} catch (err) {
-			console.error(err)
-
+		} catch {
 			setMessage({
 				type: 'error',
 				text: 'Terjadi kesalahan sistem internal.',
